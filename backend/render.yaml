@@ -1,0 +1,16 @@
+# render.yaml — Deploy backend to Render
+services:
+  - type: web
+    name: pulse-chat-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false      # set in Render dashboard
+      - key: JWT_SECRET
+        sync: false      # set in Render dashboard
+      - key: CLIENT_URL
+        sync: false      # set to your Netlify/Vercel URL
